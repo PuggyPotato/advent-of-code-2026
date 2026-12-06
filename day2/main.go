@@ -58,11 +58,11 @@ func main() {
 	// count for q2
 	q2_count := 0
 	//reverse loop through the colors as it provides the largest spaces ( with red at last as waypoint starts with red)
-	lastSeen := -1
+	lastSeen := 5
 	for i := 5; i >= 0; i-- {
 		if freqMap[i] > 0 {
 			// edge case for first color
-			if lastSeen == -1 {
+			if lastSeen == i {
 				q2_count += 6 * freqMap[i]
 			} else {
 				q2_count += (i - lastSeen) + 6
